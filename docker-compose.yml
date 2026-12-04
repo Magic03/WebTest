@@ -1,0 +1,24 @@
+services:
+  dnscheck:
+    build: .
+    image: dns-checker:latest
+    container_name: dns-checker
+    ports:
+      - "8000:8000"
+    environment:
+      # Администратор (доступ только к управлению NS-серверами)
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+      SECRET_KEY: ${SECRET_KEY:-change-me-please}
+      TOKEN_TTL_MINUTES: ${TOKEN_TTL_MINUTES:-720}
+      # DEBUG=true — полные DNS-ответы пишутся в лог контейнера (docker logs dns-checker)
+      DEBUG: ${DEBUG:-false}
+      DNS_TIMEOUT: ${DNS_TIMEOUT:-3.0}
+      DEFAULT_NS_SERVERS: ${DEFAULT_NS_SERVERS:-8.8.8.8,1.1.1.1,9.9.9.9}
+      DB_PATH: /data/dnscheck.db
+    volumes:
+      - nsdata:/data
+    restart: unless-stopped
+
+volumes:
+  nsdata:

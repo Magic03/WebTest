@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS Checker — проверка DNS записей</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🌐 DNS&nbsp;Checker</div>
+  <nav>
+    <button id="tabCheck" class="tab active">Проверка</button>
+    <button id="tabAdmin" class="tab">⚙️ NS-серверы</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============================ CHECK ============================ -->
+  <section id="viewCheck" class="card">
+    <h1>Проверка DNS записей</h1>
+    <form id="checkForm" autocomplete="off">
+      <div class="row">
+        <input id="domain" type="text" placeholder="example.com" required
+               spellcheck="false" autofocus>
+        <select id="rtype"></select>
+        <button id="btnCheck" type="submit">Проверить</button>
+      </div>
+      <label class="mode">
+        <input type="radio" name="mode" value="auto" checked>
+        Авто (NS-серверы домена)
+      </label>
+      <label class="mode">
+        <input type="radio" name="mode" value="manual">
+        Ручной список NS-серверов (из настроек)
+      </label>
+    </form>
+
+    <p id="note" class="note hidden"></p>
+    <div id="loading" class="loading hidden"><span class="spin"></span> Выполняем запросы…</div>
+    <div id="errbox" class="err hidden"></div>
+
+    <table id="results" class="hidden">
+      <thead>
+        <tr><th>NS сервер</th><th>IP</th><th>Результат</th><th>Статус</th><th>Время ответа</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- ============================ ADMIN ============================ -->
+  <section id="viewAdmin" class="card hidden">
+    <div id="loginBox">
+      <h1>Вход в админку</h1>
+      <form id="loginForm" autocomplete="off">
+        <input id="username" type="text" placeholder="Логин" required>
+        <input id="password" type="password" placeholder="Пароль" required>
+        <button type="submit">Войти</button>
+      </form>
+      <div id="loginErr" class="err hidden"></div>
+    </div>
+
+    <div id="adminBox" class="hidden">
+      <h1>Список NS-серверов <button id="btnLogout" class="ghost small">Выйти</button></h1>
+      <form id="addForm" class="row" autocomplete="off">
+        <input id="srvName" type="text" placeholder="Название (напр. Google DNS)" required>
+        <input id="srvIp" type="text" placeholder="IP (напр. 8.8.8.8)" required>
+        <button type="submit">+ Добавить</button>
+      </form>
+      <div id="adminErr" class="err hidden"></div>
+      <table id="srvTable">
+        <thead><tr><th>Сервер</th><th>IP</th><th>Активен</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>Проверка выполняется прямыми запросами к авторитетным DNS-серверам.</footer>
+<script src="app.js"></script>
+</body>
+</html>
